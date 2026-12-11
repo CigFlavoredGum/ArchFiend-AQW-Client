@@ -26,9 +26,20 @@ Everything from Grimoire's menus, with Grimoire's layout, in a dark theme:
   Logs, Notepad, Ping Monitor, Set FPS, Immediate Login and DPS Meter.
 - **Packets**: the Sniffer, Spammer and Tamperer.
 - **Other**: Options, Bank and Camouflage. Press Ctrl+Shift+M to show or hide the menu.
+- **Get Bots**: opens the bot collection's web page.
 
-Not included: plugins made for the Windows Grimoire. They are built for Windows Forms and the old
-Grimoire.exe, so they can't load here.
+## Plugins
+
+Plugins made for the Windows Grimoire work on Windows, Linux and macOS. Put the DLLs in the Plugins
+folder and load them in **Tools > Plugin Manager** (pick one from its list, or use "..." for a DLL
+anywhere). Their entries then show in the **Plugins** menu, and bots that use a plugin's commands
+load once the plugin is loaded. Their windows use the client's theme.
+
+A plugin option that calls Windows itself (such as MaidRemake's Global Hotkey) works only on
+Windows. On Linux and macOS it shows a message instead, and the rest of the plugin keeps working.
+
+The Plugins folder is next to ArchFiend.exe on Windows, `~/.config/ArchFiend/Plugins` on Linux and
+`~/Library/Application Support/ArchFiend/Plugins` on macOS.
 
 ## Install
 
