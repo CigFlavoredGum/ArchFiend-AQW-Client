@@ -16,7 +16,7 @@ Get the latest version from **[Releases](../../releases/latest)**:
 | --- | --- |
 | Windows 10/11 (64-bit) | `ArchFiend-AQW-Client-windows.zip` |
 | Linux (64-bit Intel/AMD) | `ArchFiend-AQW-Client-linux.zip` |
-| macOS 11 or newer (Apple silicon and Intel) | `ArchFiend-AQW-Client-macos-universal.zip` |
+| macOS 10.15 or newer on Intel, 11 or newer on Apple silicon | `ArchFiend-AQW-Client-macos-universal.zip` |
 
 ## What's in it
 
@@ -28,6 +28,34 @@ Everything from Grimoire's menus, with Grimoire's layout, in a dark theme:
 - **Other**: Options, Bank and Camouflage. Press Ctrl+Shift+M to show or hide the menu.
 - **Get Bots**: opens the bot collection's web page.
 
+ArchFiend's own additions:
+- **C# bot scripts** (Bot > Scripts), see below.
+- **Run tab** in the Bot Manager: statistics while a bot runs (run time, kills, gold, XP, class
+  points, reputation, quests, drops, each per hour too), run limits (stop after some minutes, at a
+  time, after some quests or at an item quantity) and a stuck check that restarts or stops the bot.
+- **Tools > New Client Window** starts another client with its own game window, for a second
+  account.
+- **Update reminders**: a newer version here is announced in the game window at the start
+  (right-click the game > Update reminders turns that off). Settings > Check for Updates looks
+  right away.
+- **Log files**: the Debug, Script, Drops and Bot logs are also saved to a file each day, kept for
+  7 days. Right-click a log in Tools > Logs > Open Log Folder.
+- **Smooth motion** for the game, on from the first start (right-click the game to change it).
+
+## C# bot scripts
+
+**Bot > Scripts** runs C# bot scripts (`.cs` files), such as the community collection on
+[github.com/auqw/Scripts](https://github.com/auqw/Scripts), on every system. The client keeps that
+collection current by itself: a little after start-up it downloads the new or changed scripts into
+the `Scripting/Scripts` folder, and **Update Scripts** does it at once. Your own files in that folder
+are never touched.
+
+Select a script, then **Start** (a script with settings asks for them first; **Options** changes
+them later). **Stop** ends it, and **Compile** only checks it. What a script writes shows in the
+window and in Tools > Logs > Script. One bot runs at a time: starting a script stops a running
+`.gbot` bot, and starting a `.gbot` bot stops the script. The Run tab works for scripts too.
+ArchFiend collects no data.
+
 ## Plugins
 
 Plugins made for the Windows Grimoire work on Windows, Linux and macOS. Put the DLLs in the Plugins
@@ -38,20 +66,24 @@ load once the plugin is loaded. Their windows use the client's theme.
 A plugin option that calls Windows itself (such as MaidRemake's Global Hotkey) works only on
 Windows. On Linux and macOS it shows a message instead, and the rest of the plugin keeps working.
 
-The Plugins folder is next to ArchFiend.exe on Windows, `~/.config/ArchFiend/Plugins` on Linux and
+The Plugins folder is in the files folder (see [Where your files go](#where-your-files-go)):
+`%APPDATA%\ArchFiend\Plugins` on Windows, `~/.config/ArchFiend/Plugins` on Linux and
 `~/Library/Application Support/ArchFiend/Plugins` on macOS.
 
 ## Install
 
 ### Windows
-Unzip and run **ArchFiend.exe**. Keep the `Player` folder and `grimlite-rev.swf` next to it.
+Unzip and run **ArchFiend AQW Client.exe**. Keep the `Player` folder and `grimlite-rev.swf` next
+to it. (Before 1.0.2 the program was named ArchFiend.exe; when updating, you can delete that one.)
 
 ### Linux
-Unzip, then run `./ArchFiend`. Click the game to type in it, and click the client to type there.
+Unzip, then run **ArchFiend AQW Client** (double-click it, or `./"ArchFiend AQW Client"` in a
+terminal). Click the game to type in it, and click the client to type there.
 Needs a desktop with X11 or XWayland, and Vulkan or OpenGL drivers. The Eye Dropper can only read
 screen colours under X11.
 
 ### macOS
+Needs macOS 10.15 Catalina or newer on Intel Macs, and macOS 11 Big Sur or newer on Apple silicon.
 Unzip and move **ArchFiend AQW Client** to Applications. One app runs natively on Apple silicon and
 on Intel.
 
@@ -61,7 +93,8 @@ full screen becomes a maximized window.
 
 The app isn't signed with a paid Apple certificate, so macOS blocks it the first time:
 1. Click **Done**.
-2. Open **System Settings > Privacy & Security**.
+2. Open **System Settings > Privacy & Security** (on macOS 10.15 to 12: **System Preferences >
+   Security & Privacy > General**).
 3. Scroll down to the message about ArchFiend AQW Client, click **Open Anyway**, then confirm.
 
 After that it opens normally. If macOS says it "is damaged and can't be opened", it isn't
@@ -75,12 +108,17 @@ xattr -cr "/Applications/ArchFiend AQW Client.app"
 
 | System | Folder |
 | --- | --- |
-| Windows | Next to ArchFiend.exe if that folder can be written to (as the old Grimoire), otherwise `%APPDATA%\ArchFiend` |
+| Windows | `%APPDATA%\ArchFiend` (paste that into Explorer's address bar) |
 | Linux | `~/.config/ArchFiend` |
 | macOS | `~/Library/Application Support/ArchFiend` |
 
-Settings (`config.cfg`, `BotClientConfig.cfg`, `hotkeys.json`) and the `Bots` and `Sets` folders
-are kept there. You can copy them over from your old Grimoire folder.
+Settings (`config.cfg`, `BotClientConfig.cfg`, `hotkeys.json`), the `Bots`, `Sets`, `Plugins` and
+`Scripting` folders and the `Logs` are kept there, so updating or moving the program never touches
+them. You can copy them over from your old Grimoire folder.
+
+Versions before 1.0.2 kept them next to the program on Windows; the first start of a newer version
+copies them over by itself. To keep everything next to the program instead (a portable folder, for
+example on a USB stick), put an empty file named `portable.txt` next to it.
 
 ## Hotkeys
 
@@ -91,8 +129,9 @@ Hotkeys (Tools > Hotkeys) work while the client or the game window is active, as
 
 ArchFiendPlayer is a modified build of Ruffle (MIT / Apache-2.0), based on skua-mugetsu; the
 player is licensed under the GPL-3.0. The source the GPL requires for the player is attached to each
-release as `ArchFiend-AQW-Client-source.zip`. The licenses are in [LICENSES](LICENSES). The interface
-font is Liberation Sans (SIL Open Font License).
+release as `ArchFiend-AQW-Client-source.zip`. C# bot scripts are compiled with Roslyn (MIT) and use
+CommunityToolkit.Mvvm (MIT) and Newtonsoft.Json (MIT). The licenses are in [LICENSES](LICENSES). The
+interface font is Liberation Sans (SIL Open Font License).
 
 ## Disclaimer
 
