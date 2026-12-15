@@ -129,7 +129,7 @@ Hotkeys (Tools > Hotkeys) work while the client or the game window is active, as
 
 ArchFiendPlayer is a modified build of Ruffle (MIT / Apache-2.0), based on skua-mugetsu; the
 player is licensed under the GPL-3.0. The source the GPL requires for the player is attached to each
-release as `ArchFiend-AQW-Client-source.zip`. C# bot scripts are compiled with Roslyn (MIT) and use
+release as `ArchFiend-AQW-Client_source.zip`. C# bot scripts are compiled with Roslyn (MIT) and use
 CommunityToolkit.Mvvm (MIT) and Newtonsoft.Json (MIT). The licenses are in [LICENSES](LICENSES). The
 interface font is Liberation Sans (SIL Open Font License).
 
