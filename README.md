@@ -30,6 +30,8 @@ Everything from Grimoire's menus, with Grimoire's layout, in a dark theme:
 
 ArchFiend's own additions:
 - **C# bot scripts** (Bot > Scripts), see below.
+- **Accounts and armies** (Bot > Accounts): save your accounts, then start several clients at once,
+  each logged in and running the script you chose. See below.
 - **Run tab** in the Bot Manager: statistics while a bot runs (run time, kills, gold, XP, class
   points, reputation, quests, drops, each per hour too), run limits (stop after some minutes, at a
   time, after some quests or at an item quantity) and a stuck check that restarts or stops the bot.
@@ -56,6 +58,18 @@ window and in Tools > Logs > Script. One bot runs at a time: starting a script s
 `.gbot` bot, and starting a `.gbot` bot stops the script. The Run tab works for scripts too.
 ArchFiend collects no data.
 
+**Your own scripts:** make a new one from a template (a farm, an army, or one that goes through all
+your accounts one after the other) and edit it in your own editor. A template that still needs a
+map, a monster or a quest asks for it when you start it.
+
+## Accounts and armies
+
+**Bot > Accounts** holds your accounts. Tick the ones to use, choose a script and press **Start
+Selected**: each account opens in its own client, logs in and runs the script, and an army script
+gets the accounts as its players. Passwords are stored encrypted, on your computer only. A
+script that wants to use them has to ask you first: allow that only for scripts you trust, as it can
+then read them.
+
 ## Plugins
 
 Plugins made for the Windows Grimoire work on Windows, Linux and macOS. Put the DLLs in the Plugins
@@ -63,8 +77,9 @@ folder and load them in **Tools > Plugin Manager** (pick one from its list, or u
 anywhere). Their entries then show in the **Plugins** menu, and bots that use a plugin's commands
 load once the plugin is loaded. Their windows use the client's theme.
 
-A plugin option that calls Windows itself (such as MaidRemake's Global Hotkey) works only on
-Windows. On Linux and macOS it shows a message instead, and the rest of the plugin keeps working.
+MaidRemake's Global Hotkey works on Linux and macOS while the game or one of the client's windows is
+in front (on Windows also from other programs). If a plugin calls something else that only Windows
+has, the client says so and the rest of the plugin keeps working.
 
 The Plugins folder is in the files folder (see [Where your files go](#where-your-files-go)):
 `%APPDATA%\ArchFiend\Plugins` on Windows, `~/.config/ArchFiend/Plugins` on Linux and
@@ -130,7 +145,8 @@ Hotkeys (Tools > Hotkeys) work while the client or the game window is active, as
 ArchFiendPlayer is a modified build of Ruffle (MIT / Apache-2.0), based on skua-mugetsu; the
 player is licensed under the GPL-3.0. The source the GPL requires for the player is attached to each
 release as `ArchFiend-AQW-Client_source.zip`. C# bot scripts are compiled with Roslyn (MIT) and use
-CommunityToolkit.Mvvm (MIT) and Newtonsoft.Json (MIT). The licenses are in [LICENSES](LICENSES). The
+CommunityToolkit.Mvvm (MIT) and Newtonsoft.Json (MIT). Plugins are loaded with the help of Mono.Cecil
+(MIT). The licenses are in [LICENSES](LICENSES). The
 interface font is Liberation Sans (SIL Open Font License).
 
 ## Disclaimer
